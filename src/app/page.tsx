@@ -2,18 +2,33 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { CreateTaskForm } from "@/components/tasks/create-task-form";
+import { TaskFilter } from "@/components/tasks/task-filter";
 import { TaskList } from "@/components/tasks/task-list";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { TASK_STATUSES, type TaskStatus } from "@/lib/task-statuses";
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string }>;
+}) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) {
     redirect("/sign-in");
   }
 
+  const { status } = await searchParams;
+  const activeFilter =
+    status && (TASK_STATUSES as readonly string[]).includes(status)
+      ? (status as TaskStatus)
+      : null;
+
   const tasks = await prisma.task.findMany({
-    where: { userId: session.user.id },
+    where: {
+      userId: session.user.id,
+      ...(activeFilter ? { status: activeFilter } : {}),
+    },
     orderBy: { createdAt: "desc" },
   });
 
@@ -36,10 +51,11 @@ export default async function Home() {
           <CreateTaskForm />
         </section>
         <section>
-          <h2 className="mb-4 text-xl font-semibold tracking-tight">
-            My tasks
-          </h2>
-          <TaskList tasks={tasks} />
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold tracking-tight">My tasks</h2>
+            <TaskFilter active={activeFilter} />
+          </div>
+          <TaskList tasks={tasks} filtered={activeFilter !== null} />
         </section>
       </main>
     </div>
