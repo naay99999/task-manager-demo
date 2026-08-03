@@ -18,6 +18,7 @@ import { createTask } from "@/lib/actions/tasks";
 const formSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
   description: z.string().trim().max(2000),
+  dueDate: z.string(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -30,13 +31,14 @@ export function CreateTaskForm() {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { title: "", description: "" },
+    defaultValues: { title: "", description: "", dueDate: "" },
   });
 
   async function onSubmit(values: FormValues) {
     const result = await createTask({
       title: values.title,
       description: values.description || undefined,
+      dueDate: values.dueDate || undefined,
     });
     if (result.error) {
       toast.add({
@@ -73,6 +75,17 @@ export function CreateTaskForm() {
             {...register("description")}
           />
           <FieldError errors={[errors.description]} />
+        </Field>
+        <Field data-invalid={errors.dueDate ? true : undefined}>
+          <FieldLabel htmlFor="dueDate">Due date</FieldLabel>
+          <Input
+            id="dueDate"
+            type="date"
+            className="w-fit"
+            aria-invalid={!!errors.dueDate}
+            {...register("dueDate")}
+          />
+          <FieldError errors={[errors.dueDate]} />
         </Field>
         <div>
           <Button type="submit">Add task</Button>
