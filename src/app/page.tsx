@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { TaskList } from "@/components/tasks/task-list";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -10,7 +11,10 @@ export default async function Home() {
     redirect("/sign-in");
   }
 
-  const taskCount = await prisma.task.count();
+  const tasks = await prisma.task.findMany({
+    where: { userId: session.user.id },
+    orderBy: { createdAt: "desc" },
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -23,8 +27,9 @@ export default async function Home() {
           <SignOutButton />
         </div>
       </header>
-      <main className="flex flex-1 items-center justify-center">
-        <p className="text-muted-foreground">{taskCount} tasks in database</p>
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
+        <h2 className="mb-4 text-xl font-semibold tracking-tight">My tasks</h2>
+        <TaskList tasks={tasks} />
       </main>
     </div>
   );

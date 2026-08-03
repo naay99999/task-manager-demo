@@ -1,0 +1,49 @@
+import { TaskStatusBadge } from "@/components/tasks/task-status-badge";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemTitle,
+} from "@/components/ui/item";
+import type { Task } from "@/generated/prisma/client";
+
+export function TaskList({ tasks }: { tasks: Task[] }) {
+  if (tasks.length === 0) {
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyTitle>No tasks yet</EmptyTitle>
+          <EmptyDescription>
+            Your tasks will show up here once you create them.
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    );
+  }
+
+  return (
+    <ItemGroup className="gap-2">
+      {tasks.map((task) => (
+        <Item key={task.id} variant="outline">
+          <ItemContent>
+            <ItemTitle>{task.title}</ItemTitle>
+            {task.description && (
+              <ItemDescription>{task.description}</ItemDescription>
+            )}
+          </ItemContent>
+          <ItemActions>
+            <TaskStatusBadge status={task.status} />
+          </ItemActions>
+        </Item>
+      ))}
+    </ItemGroup>
+  );
+}
