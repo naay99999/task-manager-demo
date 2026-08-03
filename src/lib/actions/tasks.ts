@@ -38,6 +38,41 @@ export async function createTask(input: CreateTaskInput) {
   return { success: true };
 }
 
+const updateTaskSchema = z.object({
+  id: z.number().int(),
+  title: z.string().trim().min(1, "Title is required").max(200),
+  description: z.string().trim().max(2000).optional(),
+});
+
+export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;
+
+export async function updateTask(input: UpdateTaskInput) {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) {
+    return { error: "You must be signed in to update a task." };
+  }
+
+  const parsed = updateTaskSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+
+  // updateMany + userId in the filter enforces ownership in a single query
+  const { count } = await prisma.task.updateMany({
+    where: { id: parsed.data.id, userId: session.user.id },
+    data: {
+      title: parsed.data.title,
+      description: parsed.data.description || null,
+    },
+  });
+  if (count === 0) {
+    return { error: "Task not found." };
+  }
+
+  revalidatePath("/");
+  return { success: true };
+}
+
 const updateTaskStatusSchema = z.object({
   id: z.number().int(),
   status: z.enum(TASK_STATUSES),
