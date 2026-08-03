@@ -17,14 +17,24 @@ import {
 } from "@/components/ui/item";
 import type { Task } from "@/generated/prisma/client";
 
-export function TaskList({ tasks }: { tasks: Task[] }) {
+export function TaskList({
+  tasks,
+  filtered = false,
+}: {
+  tasks: Task[];
+  filtered?: boolean;
+}) {
   if (tasks.length === 0) {
     return (
       <Empty>
         <EmptyHeader>
-          <EmptyTitle>No tasks yet</EmptyTitle>
+          <EmptyTitle>
+            {filtered ? "No tasks match this filter" : "No tasks yet"}
+          </EmptyTitle>
           <EmptyDescription>
-            Your tasks will show up here once you create them.
+            {filtered
+              ? "Try a different status or switch back to All."
+              : "Your tasks will show up here once you create them."}
           </EmptyDescription>
         </EmptyHeader>
       </Empty>
