@@ -1,3 +1,4 @@
+import { EditTaskDialog } from "@/components/tasks/edit-task-dialog";
 import { TaskStatusSelect } from "@/components/tasks/task-status-select";
 import {
   Empty,
@@ -41,6 +42,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
           </ItemContent>
           <ItemActions>
             <TaskStatusSelect taskId={task.id} status={task.status} />
+            <EditTaskDialog task={task} />
           </ItemActions>
         </Item>
       ))}
