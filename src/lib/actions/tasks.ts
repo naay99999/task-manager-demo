@@ -11,6 +11,7 @@ import { TASK_STATUSES } from "@/lib/task-statuses";
 const createTaskSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
   description: z.string().trim().max(2000).optional(),
+  dueDate: z.iso.date("Invalid date").optional(),
 });
 
 export type CreateTaskInput = z.infer<typeof createTaskSchema>;
@@ -30,6 +31,7 @@ export async function createTask(input: CreateTaskInput) {
     data: {
       title: parsed.data.title,
       description: parsed.data.description || null,
+      dueDate: parsed.data.dueDate ? new Date(parsed.data.dueDate) : null,
       userId: session.user.id,
     },
   });
@@ -42,6 +44,7 @@ const updateTaskSchema = z.object({
   id: z.number().int(),
   title: z.string().trim().min(1, "Title is required").max(200),
   description: z.string().trim().max(2000).optional(),
+  dueDate: z.iso.date("Invalid date").optional(),
 });
 
 export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;
@@ -63,6 +66,7 @@ export async function updateTask(input: UpdateTaskInput) {
     data: {
       title: parsed.data.title,
       description: parsed.data.description || null,
+      dueDate: parsed.data.dueDate ? new Date(parsed.data.dueDate) : null,
     },
   });
   if (count === 0) {

@@ -16,6 +16,24 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import type { Task } from "@/generated/prisma/client";
+import { cn } from "@/lib/utils";
+
+function formatDueDate(date: Date): string {
+  return date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function isOverdue(task: Task): boolean {
+  if (!task.dueDate || task.status === "DONE") {
+    return false;
+  }
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  return task.dueDate < startOfToday;
+}
 
 export function TaskList({
   tasks,
@@ -49,6 +67,14 @@ export function TaskList({
             <ItemTitle>{task.title}</ItemTitle>
             {task.description && (
               <ItemDescription>{task.description}</ItemDescription>
+            )}
+            {task.dueDate && (
+              <ItemDescription
+                className={cn(isOverdue(task) && "text-destructive")}
+              >
+                Due {formatDueDate(task.dueDate)}
+                {isOverdue(task) && " — overdue"}
+              </ItemDescription>
             )}
           </ItemContent>
           <ItemActions>
