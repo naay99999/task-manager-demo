@@ -12,9 +12,13 @@ export function SignOutButton() {
 
   async function handleSignOut() {
     setIsPending(true);
-    await signOut();
-    router.push("/sign-in");
-    router.refresh();
+    try {
+      await signOut();
+      router.push("/sign-in");
+      router.refresh();
+    } finally {
+      setIsPending(false);
+    }
   }
 
   return (
