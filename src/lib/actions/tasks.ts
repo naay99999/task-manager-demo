@@ -73,6 +73,34 @@ export async function updateTask(input: UpdateTaskInput) {
   return { success: true };
 }
 
+const deleteTaskSchema = z.object({
+  id: z.number().int(),
+});
+
+export type DeleteTaskInput = z.infer<typeof deleteTaskSchema>;
+
+export async function deleteTask(input: DeleteTaskInput) {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) {
+    return { error: "You must be signed in to delete a task." };
+  }
+
+  const parsed = deleteTaskSchema.safeParse(input);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+
+  const { count } = await prisma.task.deleteMany({
+    where: { id: parsed.data.id, userId: session.user.id },
+  });
+  if (count === 0) {
+    return { error: "Task not found." };
+  }
+
+  revalidatePath("/");
+  return { success: true };
+}
+
 const updateTaskStatusSchema = z.object({
   id: z.number().int(),
   status: z.enum(TASK_STATUSES),

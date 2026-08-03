@@ -1,3 +1,4 @@
+import { DeleteTaskButton } from "@/components/tasks/delete-task-button";
 import { EditTaskDialog } from "@/components/tasks/edit-task-dialog";
 import { TaskStatusSelect } from "@/components/tasks/task-status-select";
 import {
@@ -43,6 +44,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
           <ItemActions>
             <TaskStatusSelect taskId={task.id} status={task.status} />
             <EditTaskDialog task={task} />
+            <DeleteTaskButton taskId={task.id} taskTitle={task.title} />
           </ItemActions>
         </Item>
       ))}
