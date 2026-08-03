@@ -1,4 +1,4 @@
-import { TaskStatusBadge } from "@/components/tasks/task-status-badge";
+import { TaskStatusSelect } from "@/components/tasks/task-status-select";
 import {
   Empty,
   EmptyDescription,
@@ -40,7 +40,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
             )}
           </ItemContent>
           <ItemActions>
-            <TaskStatusBadge status={task.status} />
+            <TaskStatusSelect taskId={task.id} status={task.status} />
           </ItemActions>
         </Item>
       ))}
