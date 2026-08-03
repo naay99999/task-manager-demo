@@ -1,0 +1,31 @@
+name: "✨ Feature"
+description: Propose a new feature or enhancement
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: Who needs this and why?
+      placeholder: As a user, I want to create a task so that I can track my work.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What must be true for this Issue to be considered done?
+      placeholder: |
+        - [ ] A form with a title field is shown on the home page
+        - [ ] Submitting the form creates a task in the database
+        - [ ] The new task appears in the list without a manual refresh
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Technical notes
+      description: Implementation hints, affected files, out-of-scope items (optional)
+    validations:
+      required: false

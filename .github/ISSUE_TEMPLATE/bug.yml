@@ -1,0 +1,34 @@
+name: "🐛 Bug report"
+description: Report something that isn't working
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to the home page
+        2. Click "Add task" twice quickly
+        3. See two identical tasks created
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Environment / screenshots
+      description: Browser, OS, screenshots — anything that helps (optional)
+    validations:
+      required: false
