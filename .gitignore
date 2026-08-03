@@ -55,3 +55,7 @@ skills-lock.json
 
 # local mcp config
 .mcp.json
+.env*.local
+
+# vercel
+.vercel
