@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { CreateTaskForm } from "@/components/tasks/create-task-form";
 import { TaskList } from "@/components/tasks/task-list";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -27,9 +28,19 @@ export default async function Home() {
           <SignOutButton />
         </div>
       </header>
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
-        <h2 className="mb-4 text-xl font-semibold tracking-tight">My tasks</h2>
-        <TaskList tasks={tasks} />
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-4 py-8">
+        <section>
+          <h2 className="mb-4 text-xl font-semibold tracking-tight">
+            New task
+          </h2>
+          <CreateTaskForm />
+        </section>
+        <section>
+          <h2 className="mb-4 text-xl font-semibold tracking-tight">
+            My tasks
+          </h2>
+          <TaskList tasks={tasks} />
+        </section>
       </main>
     </div>
   );
